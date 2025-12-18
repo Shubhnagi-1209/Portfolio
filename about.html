@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABOUT</title>
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h2 class="logo"><span>S</span>S</h2>
+    <nav class="navigation">
+      <a href="index.html">HOME</a>
+      <a href="Resume (1).pdf" id="resume-link">RESUME</a>
+      <a href="blog.html">BLOG</a>
+      <a href="contact.html" id="contact-link">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="about-container" id="aboutContainer">
+      <p>
+        Hi! I’m a second-year Electrical Engineering student at IIT(ISM) Dhanbad, passionate about building creative web solutions. I love learning new technologies and am working forward toward becoming a skilled Full Stack Web Developer.
+      </p>
+      <p>
+        Last year when I entered college, I had no idea what coding or developing meant—everyone told me to explore. My journey into tech began with zero coding knowledge—just a spark of inspiration from seeing my peers dive into web development and problem-solving. That spark quickly turned into a fascination, and I haven’t looked back since.
+      </p>
+      <p>
+        Till now I have built my own portfolio, started competitive coding, and am also working on some projects.
+      </p>
+      <p>
+        Beyond the screen, you’ll find me immersed in music, painting, video editing, and exploring new places. As a proud member of Lights Camera ISM, our college’s culture club, I get to blend my love for filmmaking and editing with vibrant campus life.
+      </p>
+      <p>
+        I’m excited about every opportunity to collaborate, create, and make an impact—one line of code at a time.
+      </p>
+
+      <!-- Fade gradient -->
+      <div class="fade-bottom"></div>
+    </div>
+
+    <!-- Read more button -->
+    <button class="read-more-btn" id="readMoreBtn">Read more</button>
+  </section>
+
+  <!-- JS -->
+  <script>
+    const aboutContainer = document.getElementById('aboutContainer');
+    const readMoreBtn = document.getElementById('readMoreBtn');
+
+    // Show button only if content overflows
+    function checkOverflow() {
+      if (aboutContainer.scrollHeight > aboutContainer.clientHeight) {
+        readMoreBtn.style.display = "inline-block";
+      } else {
+        readMoreBtn.style.display = "none";
+      }
+    }
+
+    // Toggle expanded / collapsed state
+    readMoreBtn.addEventListener('click', () => {
+      aboutContainer.classList.toggle('expanded');
+      if (aboutContainer.classList.contains('expanded')) {
+        readMoreBtn.textContent = "Read less";
+      } else {
+        readMoreBtn.textContent = "Read more";
+      }
+    });
+
+    // Check when page loads or resizes
+    window.addEventListener('load', checkOverflow);
+    window.addEventListener('resize', checkOverflow);
+  </script>
+
+</body>
+</html>
